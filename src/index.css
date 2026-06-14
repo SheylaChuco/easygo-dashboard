@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/*
+  SISTEMA DE DISEÑO — EasyGo Feedback IoT Dashboard
+  ---------------------------------------------------
+  Paleta inspirada en paneles de control / instrumentación industrial:
+  fondo grafito cálido + acento ámbar (luz piloto) + colores semánticos
+  de estado (verde/amarillo/rojo) tomados directamente del expediente
+  técnico para representar EXCELENTE / REGULAR / DEFICIENTE.
+
+  Al declarar estas variables dentro de @theme, Tailwind v4 genera
+  automáticamente las utilidades: bg-bg, text-text, border-border,
+  bg-accent, text-good, border-warn, font-display, font-mono, etc.
+*/
+@theme {
+  /* Superficies */
+  --color-bg: #14181d;          /* fondo general de la app */
+  --color-surface: #1c2128;     /* tarjetas, sidebar, topbar */
+  --color-surface-2: #232932;   /* hover / elementos elevados */
+  --color-border: #2d333b;      /* bordes sutiles */
+
+  /* Texto */
+  --color-text: #e6edf3;        /* texto principal */
+  --color-text-muted: #8b949e;  /* texto secundario */
+
+  /* Acento de marca (luz piloto ámbar) */
+  --color-accent: #ff9f45;
+  --color-accent-muted: #ffb877;
+
+  /* Estados semánticos (definidos en el expediente técnico) */
+  --color-good: #3fb950;   /* EXCELENTE */
+  --color-warn: #e3b341;   /* REGULAR */
+  --color-bad: #f85149;    /* DEFICIENTE */
+
+  /* Tipografía */
+  --font-display: "Space Grotesk", "Inter", sans-serif; /* títulos */
+  --font-sans: "Inter", system-ui, sans-serif;          /* texto general */
+  --font-mono: "JetBrains Mono", ui-monospace, monospace; /* IDs, timestamps, datos */
+}
+
+/* Reset mínimo + base de la app */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar discreto, acorde a un dashboard tipo SaaS */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-2);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border);
+}
+
+/* Foco visible para accesibilidad (navegación por teclado) */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
