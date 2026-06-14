@@ -20,7 +20,7 @@ EasyGo convierte esa hoja de cálculo en un **panel de control operativo**: gere
 
 ## Demo
 
-> 🔗 **[easygo-dashboard.vercel.app](https://easygo-dashboard.vercel.app)** ← link al deploy
+> 🔗 **[easygo-dashboard.vercel.app](https://easygo-dashboard-five.vercel.app/)** ← link al deploy
 
 ---
 
